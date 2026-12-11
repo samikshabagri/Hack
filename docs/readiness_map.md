@@ -1,24 +1,14 @@
-# Innovation readiness map: SecondCharge
+# Innovation readiness map: SegmentCycle
 
-Based on the KTH Innovation Readiness Level (IRL) model, which uses six dimensions on a scale of 1 to 9. Friday shows where we are; Saturday is our target after the hackathon. **Be honest here: judges trust a team that rates itself low and explains why more than one that claims 7s.**
+Based on the KTH Innovation Readiness Level model: six dimensions, levels 1–9. **Be honest: the hardware is a concept; the software is a working prototype.**
 
 | Dimension | Fri 11 Dec | Target Sat 12 Dec | Evidence now | Next step to level up |
 |---|---|---|---|---|
-| **Customer (CRL)** | 2 | 3 | Need described from the brief's scenario: hypothesised problem and users | Talk to 2–3 real users (community energy group, municipal energy staff, solar installer); write down one quote |
-| **Technology (TRL)** | 3 | 4 | Working prototype; rules tested automatically on all 6 records; Streamlit demo and Sheets version | CSV upload; test on a larger synthetic batch (e.g. 100 records); add power (kW) and chemistry fields |
-| **Business model (BRL)** | 1 | 2 | Rough idea: pay per triaged battery or subscription for sellers and refurbishers | Draft a business model canvas; estimate the cost of one wrong match vs one capacity test |
-| **IPR** | 1 | 1 | Own code; no IP analysis | Check freedom to operate; the rules are probably not patentable, so the value lies in the data and partnerships |
-| **Team (TMRL)** | 2 | 3 | Hackathon team with software skills | Add battery and electrical safety know-how (mentor from MDU or industry) |
-| **Funding (FRL)** | 1 | 1 | None | Identify a pilot route: Vinnova, Energimyndigheten or a municipal innovation fund *(to verify)* |
+| **Customer (CRL)** | 2 | 3 | Need taken from the MDU brief and public fleet practice (packs retired at 70–80%) | Talk to 1–2 bus operators or depot staff; get one quote on how a worn pack is handled today |
+| **Technology (TRL)** | Software **3**, hardware **2** | Software 4, hardware 2 | Fleet app prototype on 100 synthetic buses; 11 automated tests; safety gate simulated. Segmented pack is a design concept only. | Software: real BMS data format, CSV import. Hardware: review the segment, contactor and service-disconnect design with an MDU battery expert |
+| **Business model (BRL)** | 2 | 3 | Revenue model drafted: operator subscription (main), segment sales and buy-back, second-life sales | Replace the assumed prices with one real quote; check the €/swap saving |
+| **IPR** | 1 | 2 | Own design, not yet searched | Quick patent search: "modular swappable bus battery", "battery segment health matching" |
+| **Team (TMRL)** | 2 | 3 | Software and business skills | Add high-voltage and battery safety know-how (mentor) |
+| **Funding (FRL)** | 1 | 1 | None | Identify a pilot route: Vinnova, Energimyndigheten, municipal transport or energy company *(to verify)* |
 
-### Visual (paste into the slide as a radar chart)
-```
-            Customer
-               2→3
-                |
- Funding 1 —— ( ● ) —— Technology 3→4
-                |
-  Team 2→3   IPR 1   Business 1→2
-```
-
-**Strongest:** technology. **Weakest:** business model and customer evidence. Saturday's work goes there, not into more code.
+**Strongest:** the software prototype. **Weakest:** hardware validation, customer evidence and funding. Say this before the jury does.

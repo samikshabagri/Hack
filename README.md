@@ -1,34 +1,24 @@
-# SecondCharge: Young InnoHack 2026, RENEW challenge
+# SegmentCycle: Young InnoHack 2026 (MDU Challenge 2)
 
-A tool that matches used batteries to second-life jobs and says what to check before trusting the match.
+Swappable bus battery segments. Sensor data decides which segment to replace, which health-matched used segment goes in, and where the old one goes next: another bus, city energy storage or recycling. The second-life routing uses the **SecondCharge** evidence engine, built for the RENEW challenge: it never matches a battery on missing or conflicting evidence.
 
 | File | What it is |
 |---|---|
-| [docs/VERDICT.md](docs/VERDICT.md) | Judge's comparison of all four challenges, why RENEW, and criticism of our own solution |
-| [docs/NABC_submission.md](docs/NABC_submission.md) | **Friday submission**: paste into the form before 18:00 CET |
+| [docs/NABC_submission.md](docs/NABC_submission.md) | **Friday submission** (merged SegmentCycle + SecondCharge): paste before 18:00 CET |
 | [docs/readiness_map.md](docs/readiness_map.md) | **Friday submission**: innovation readiness map |
-| [docs/PITCH_and_QA.md](docs/PITCH_and_QA.md) | Saturday: 5-minute pitch script, impact case, jury Q&A |
-| [docs/google-sheets-formulas.md](docs/google-sheets-formulas.md) | The same rules as Sheets formulas (backup demo) |
-| `renew/matcher.py` | Baseline and evidence-aware rules, comparison |
-| `app.py` | Streamlit demo |
+| [docs/MERGED_CONCEPT.md](docs/MERGED_CONCEPT.md) | How the two ideas merge, plus a judge's critique of SegmentCycle |
+| [docs/PITCH_and_QA.md](docs/PITCH_and_QA.md) | Saturday 5-minute pitch script and jury Q&A |
+| [docs/VERDICT.md](docs/VERDICT.md) · [docs/comparison_A4.pdf](docs/comparison_A4.pdf) | Comparison of all challenges |
+| [docs/renew/](docs/renew/) | RENEW-only versions (backup) |
+| `renew/fleet.py` | Fleet logic: flags, forecast, health matching, safety gate, routing, saving |
+| `renew/matcher.py` | SecondCharge evidence rules (RENEW baseline vs improved) |
+| `app.py` | Streamlit demo, 5 tabs |
 
 ## Run
 ```bash
 pip install -r requirements.txt
-python renew/matcher.py        # prints both versions and the counts
-streamlit run app.py           # web demo
-python -m pytest -q tests      # 6 tests
+streamlit run app.py
+python -m pytest -q tests      # 11 tests
 ```
 
-## Result on the brief's records
-
-| Record | Baseline | Improved | Why |
-|---|---|---|---|
-| R-01 | Greenhouse | Greenhouse | Full evidence, +25% headroom |
-| R-02 | Tool library | Tool library | Full evidence, +30% headroom |
-| R-03 | Greenhouse | **Review** | Usage history missing: ask for cycles, fast charging, heat, damage |
-| R-04 | Tool library | **Review** | Report says 1.8 kWh, 44% below the record; at the safe value it fits nothing |
-| R-05 | Review | Review | No value, no test report: run a capacity test |
-| R-06 | Review | Review | 1.5 kWh is below every need: smaller use or recycling |
-
-**Counts:** sent to review: baseline 2, improved 4. Matched despite missing or conflicting evidence: baseline 2, improved **0**.
+All data is synthetic or fictional. The hardware and high-voltage steps are simulated. Prices are assumptions.
